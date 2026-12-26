@@ -1,0 +1,171 @@
+/* Sizes use the units explained in ../_strand/strand.module.css. */
+
+.about {
+  --rope: url("../_strand/mob-rope.webp");
+}
+
+[data-theme="dark"] .about {
+  --rope: url("../_strand/mob-rope-dark.webp");
+}
+
+.intro {
+  padding: calc(28 * var(--m)) calc(20 * var(--m)) 0;
+}
+
+.about .title {
+  font-size: calc(54 * var(--m));
+}
+
+.about .lead {
+  margin-top: calc(20 * var(--m));
+  font-size: max(1.0625rem, calc(18 * var(--m)));
+}
+
+/* Two strands twisted into one rope */
+.purpose {
+  position: relative;
+  padding: 0 calc(20 * var(--m));
+}
+
+.about .rope {
+  position: relative;
+  left: calc(-500 * var(--u) - 11 * var(--m));
+  width: calc(1890 * var(--u));
+  height: calc(510 * var(--u));
+  margin-top: calc(10 * var(--m));
+  background-image: var(--rope);
+}
+
+.about .label {
+  margin-top: calc(28 * var(--m));
+  color: var(--link);
+  font-size: max(1.25rem, calc(20 * var(--m)));
+  letter-spacing: -0.03em;
+}
+
+.about .mission {
+  margin-top: calc(12 * var(--m));
+  font-size: calc(42 * var(--m));
+  font-weight: 550;
+  line-height: 1;
+  letter-spacing: -0.047em;
+}
+
+.about .vision {
+  margin-top: calc(10 * var(--m));
+  font-size: max(1.125rem, calc(20 * var(--m)));
+  line-height: 1.4;
+}
+
+/* Two open ends */
+.join {
+  --focus: #0b1020;
+  --button: #0b1020;
+  --button-hover: #2a3352;
+  background: #ffc53a;
+  color: #0b1020;
+}
+
+.joinInner {
+  padding: calc(50 * var(--m)) calc(20 * var(--m)) 0;
+}
+
+.about .joinInner p {
+  margin: calc(14 * var(--m)) 0 calc(20 * var(--m));
+  color: #2e2812;
+}
+
+.about .ends {
+  position: relative;
+  left: calc(380 * var(--u) - 20 * var(--m));
+  width: calc(1030 * var(--u));
+  height: calc(300 * var(--u));
+  margin-top: calc(20 * var(--m));
+  background-image: url("../_strand/mob-ends.webp");
+}
+
+@media (width >= 64rem) {
+  .about {
+    --rope: url("../_strand/desk-rope.webp");
+  }
+
+  [data-theme="dark"] .about {
+    --rope: url("../_strand/desk-rope-dark.webp");
+  }
+
+  .intro {
+    min-height: calc(670 * var(--u));
+    padding: calc(100 * var(--u)) 0 0 calc(80 * var(--u));
+  }
+
+  .about .title {
+    max-width: calc(1300 * var(--u));
+    font-size: calc(128 * var(--u));
+  }
+
+  .about .lead {
+    max-width: max(24rem, calc(620 * var(--u)));
+    margin-top: calc(56 * var(--u));
+    font-size: max(1.0625rem, calc(25 * var(--u)));
+  }
+
+  .purpose {
+    padding: calc(340 * var(--u)) 0 0 calc(84 * var(--u));
+  }
+
+  .about .rope {
+    position: absolute;
+    margin: 0;
+    top: 0;
+    left: calc(-500 * var(--u));
+    width: calc(2600 * var(--u));
+    height: calc(1120 * var(--u));
+  }
+
+  .purpose section {
+    position: relative;
+  }
+
+  .about .label {
+    margin: 0;
+    font-size: max(1.375rem, calc(36 * var(--u)));
+  }
+
+  .about .mission {
+    width: calc(1000 * var(--u));
+    margin: calc(22 * var(--u)) 0 calc(100 * var(--u));
+    font-size: calc(92 * var(--u));
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .about .vision {
+    max-width: max(28rem, calc(760 * var(--u)));
+    margin-top: calc(16 * var(--u));
+    font-size: max(1.125rem, calc(28 * var(--u)));
+  }
+
+  .joinInner {
+    min-height: calc(720 * var(--u));
+    padding: calc(120 * var(--u)) 0 calc(60 * var(--u)) calc(80 * var(--u));
+  }
+
+  .joinInner h2 {
+    max-width: calc(900 * var(--u));
+  }
+
+  .about .joinInner p {
+    margin: calc(40 * var(--u)) 0 calc(36 * var(--u));
+    font-size: max(1rem, calc(24 * var(--u)));
+  }
+
+  .about .ends {
+    position: absolute;
+    top: calc(340 * var(--u));
+    left: calc(980 * var(--u));
+    width: calc(1120 * var(--u));
+    height: calc(300 * var(--u));
+    margin: 0;
+    background-image: url("../_strand/desk-ends.webp");
+  }
+}

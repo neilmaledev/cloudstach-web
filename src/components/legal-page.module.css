@@ -1,0 +1,81 @@
+/* Sizes use the units explained in ../app/_strand/strand.module.css. */
+
+.layout {
+  padding: calc(28 * var(--m)) calc(20 * var(--m)) calc(56 * var(--m));
+}
+
+.legal h1 {
+  font-size: calc(54 * var(--m));
+}
+
+.legal .updated {
+  margin-top: calc(16 * var(--m));
+  color: var(--muted);
+}
+
+.text {
+  margin-top: calc(32 * var(--m));
+}
+
+.legal .text :is(p, li) {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.legal .text h2 {
+  margin: 3rem 0 0.75rem;
+  font-size: 1.75rem;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.text :is(p, ul) {
+  margin-top: 1rem;
+}
+
+.text ul {
+  padding-left: 1.375rem;
+  list-style: disc;
+}
+
+.text li {
+  margin-top: 0.5rem;
+}
+
+.text li::marker {
+  color: var(--link);
+}
+
+.text strong {
+  font-weight: 600;
+}
+
+.text a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (width >= 64rem) {
+  /* The date sits beside the text, which keeps a comfortable line length. */
+  .layout {
+    display: grid;
+    grid-template-columns: calc(490 * var(--u)) minmax(0, 42rem);
+    row-gap: calc(90 * var(--u));
+    padding: calc(100 * var(--u)) calc(80 * var(--u)) calc(150 * var(--u));
+  }
+
+  .legal h1 {
+    grid-column: 1 / -1;
+    font-size: calc(128 * var(--u));
+  }
+
+  .legal .updated,
+  .text {
+    margin: 0;
+  }
+
+  .legal .text > :first-child {
+    margin-top: 0;
+  }
+}

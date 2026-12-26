@@ -1,0 +1,68 @@
+/* Sizes use the units explained in ../_strand/strand.module.css. */
+
+.layout {
+  padding: calc(28 * var(--m)) calc(20 * var(--m)) calc(56 * var(--m));
+}
+
+.contactPage .intro p {
+  margin-top: calc(20 * var(--m));
+  font-size: max(1.0625rem, calc(18 * var(--m)));
+}
+
+.intro a {
+  color: var(--link);
+  font-weight: 550;
+  overflow-wrap: break-word;
+  text-decoration: underline;
+}
+
+/* A strand that loops once, then runs in behind the form */
+.contactPage .line {
+  position: relative;
+  left: calc(-480 * var(--u) - 20 * var(--m));
+  width: calc(1420 * var(--u));
+  height: calc(570 * var(--u));
+  margin-top: calc(16 * var(--m));
+  background-image: url("../_strand/mob-line.webp");
+}
+
+.contactPage .form {
+  position: relative;
+  margin-top: -2px;
+}
+
+@media (width >= 64rem) {
+  /* The form is always as tall as the text beside it, so it covers the strand's end. */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max(27rem, calc(640 * var(--u)));
+    gap: calc(80 * var(--u));
+    padding: calc(60 * var(--u)) calc(80 * var(--u)) calc(110 * var(--u));
+  }
+
+  .intro {
+    padding-top: calc(40 * var(--u));
+  }
+
+  .contactPage h1 {
+    font-size: calc(128 * var(--u));
+  }
+
+  .contactPage .intro p {
+    max-width: max(20rem, calc(560 * var(--u)));
+    margin-top: calc(40 * var(--u));
+    font-size: max(1.0625rem, calc(25 * var(--u)));
+  }
+
+  .contactPage .line {
+    left: calc(-580 * var(--u));
+    width: calc(1500 * var(--u));
+    height: calc(520 * var(--u));
+    margin-top: calc(70 * var(--u));
+    background-image: url("../_strand/desk-line.webp");
+  }
+
+  .contactPage .form {
+    margin: 0;
+  }
+}

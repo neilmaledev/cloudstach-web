@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --canvas: #e3eaf4;
+  --surface: #d2dced;
+  --ink: #0b1020;
+  --muted: #46526b;
+  --line: #b9c6da;
+  --field: #7d879c;
+  --link: #0050e6;
+  --danger: #b42318;
+  --focus: var(--link);
+  /* A page can recolor the footer to continue its last section. */
+  --footer: var(--canvas);
+  --footer-ink: var(--ink);
+  /* Side margin that lines the header and footer up with the artwork's page. */
+  --edge: max(1.25rem, calc((100vw - 390px * 1.3) / 2 + 26px));
+}
+
+@media (width >= 64rem) {
+  :root {
+    --edge: calc((100vw - 1600 * min(100vw / 1600, 1.1px)) / 2 + 80 * min(100vw / 1600, 1.1px));
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0b1020;
+  --surface: #151e38;
+  --ink: #f1f4fa;
+  --muted: #abb5ca;
+  --line: #28324d;
+  --field: #76829d;
+  --link: #82adff;
+  --danger: #ff9c92;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-link: var(--link);
+  --color-danger: var(--danger);
+  /* Fixed colors: the same in both themes. */
+  --color-brand: #0a5cff;
+  --color-brand-strong: #0047d6;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-geist-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #ffc53a;
+    color: #0b1020;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
