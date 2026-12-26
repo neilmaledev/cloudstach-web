@@ -1,0 +1,132 @@
+/* Doubled so its tint wins over the one .night sets. */
+.activity.activity {
+  --tint: rgb(12 17 46 / 0.8);
+}
+
+.activity {
+  padding: 60px 64px 54px;
+  border-radius: 60px;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.track {
+  height: 34px;
+  margin-top: 58px;
+  padding: 5px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.1);
+  box-shadow:
+    inset 0 2px 7px rgb(0 0 0 / 0.45),
+    inset 0 -1px 0 rgb(255 255 255 / 0.25);
+}
+
+.fill {
+  position: relative;
+  width: 18%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #8fc0ff, #1f6dff 45%, #0a4ee0);
+  box-shadow:
+    inset 0 1.5px 1px rgb(255 255 255 / 0.8),
+    0 0 28px rgb(40 120 255 / 0.75);
+  transition: width 1.9s cubic-bezier(0.2, 0.9, 0.25, 1) 0.15s;
+}
+
+.track[data-stage="1"] .fill {
+  width: 56%;
+}
+
+.track[data-stage="2"] .fill {
+  width: 100%;
+}
+
+.track[data-waiting] .fill {
+  width: 24px;
+}
+
+.fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.65) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: gleam 3.6s ease-in-out infinite;
+}
+
+@keyframes gleam {
+  55%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 22px;
+  color: #bcc5db;
+}
+
+.stages li:nth-child(2) {
+  text-align: center;
+}
+
+.stages li:nth-child(3) {
+  text-align: right;
+}
+
+.stages h3 {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.stages [aria-current] {
+  color: #fff;
+}
+
+.stages p {
+  margin-top: 5px;
+  font-size: 17px;
+  color: #a9c9ff;
+}
+
+@media (width <= 760px) {
+  .activity {
+    padding: 36px 26px 34px;
+    border-radius: 46px;
+  }
+
+  .top {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .track {
+    margin-top: 32px;
+  }
+
+  .track[data-stage="0"]:not([data-waiting]) .fill {
+    width: 24%;
+  }
+
+  .stages {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .stages h3 {
+    font-size: 16px;
+    letter-spacing: -0.015em;
+  }
+
+  .stages p {
+    font-size: 14px;
+  }
+}

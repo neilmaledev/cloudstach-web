@@ -1,130 +1,53 @@
-/* Sizes use the units explained in ../_strand/strand.module.css. */
-
-/* The footer continues the dark section above it. */
-:root:has(.products) {
-  --footer: #0b1020;
-  --footer-ink: #fff;
+.list {
+  display: grid;
+  gap: 40px;
+  padding-top: 110px;
+  padding-bottom: 130px;
 }
 
-:root[data-theme="dark"]:has(.products) {
-  --footer: #151e38;
+.aims {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 80px;
+  padding-top: 110px;
+  padding-bottom: 120px;
 }
 
-.introText {
-  position: relative;
-  z-index: 1;
-  padding: calc(28 * var(--m)) calc(20 * var(--m)) 0;
+.aims dl div + div {
+  margin-top: 38px;
 }
 
-.products .title {
-  font-size: calc(54 * var(--m));
+.aims dt {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
 }
 
-.products .lead {
-  margin-top: calc(20 * var(--m));
-  font-size: max(1.0625rem, calc(18 * var(--m)));
+.aims dd {
+  max-width: 480px;
+  margin-top: 8px;
+  font-size: 20px;
+  color: var(--muted);
 }
 
-/* A neat coil that runs down into the product's status track */
-.products .coil {
-  --coil: calc(1180 * var(--u));
-  position: relative;
-  left: calc(40 * var(--u));
-  width: calc(900 * var(--u));
-  height: var(--coil);
-  margin-top: calc(28 * var(--m));
-  background-image: url("../_strand/mob-coil.webp");
-}
-
-@supports (width: round(1px, 1px)) {
-  .products .coil {
-    --coil: round(1180 * var(--u), 1px);
-  }
-}
-
-.shape {
-  --focus: #fff;
-  --button: #ffc53a;
-  --button-hover: #ffd978;
-  --button-ink: #0b1020;
-  background: var(--footer);
-  color: #fff;
-}
-
-.shapeText {
-  padding: calc(60 * var(--m)) calc(20 * var(--m)) 0;
-}
-
-.products .shapeText p {
-  margin: calc(16 * var(--m)) 0 calc(24 * var(--m));
-  color: #cfd8ea;
-}
-
-.products .wave {
-  position: relative;
-  left: calc(-480 * var(--u));
-  width: calc(1890 * var(--u));
-  height: calc(280 * var(--u));
-  margin-top: calc(30 * var(--m));
-  background-image: url("../_strand/mob-wave-h.webp");
-}
-
-@media (width >= 64rem) {
-  .intro {
-    position: relative;
-    min-height: calc(1190 * var(--u));
+@media (width <= 760px) {
+  .list {
+    padding: 70px 14px 80px;
   }
 
-  .introText {
-    width: calc(760 * var(--u));
-    padding: calc(100 * var(--u)) 0 0 calc(80 * var(--u));
+  .aims {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding-top: 70px;
+    padding-bottom: 80px;
   }
 
-  .products .title {
-    font-size: calc(108 * var(--u));
+  .aims dt {
+    font-size: 28px;
   }
 
-  .products .lead {
-    max-width: max(22rem, calc(560 * var(--u)));
-    margin-top: calc(60 * var(--u));
-    font-size: max(1.0625rem, calc(25 * var(--u)));
-  }
-
-  .products .coil {
-    position: absolute;
-    top: calc(40 * var(--u));
-    left: calc(-500 * var(--u));
-    width: calc(2160 * var(--u));
-    height: calc(1150 * var(--u));
-    margin: 0;
-    background-image: url("../_strand/desk-coil.webp");
-  }
-
-  .aims h2 {
-    grid-column: 1 / -1;
-  }
-
-  .products .aims {
-    row-gap: calc(64 * var(--u));
-  }
-
-  .shapeText {
-    display: grid;
-    grid-template-columns: calc(760 * var(--u)) max(20rem, calc(560 * var(--u)));
-    gap: calc(80 * var(--u));
-    padding: calc(110 * var(--u)) 0 0 calc(80 * var(--u));
-  }
-
-  .products .shapeText p {
-    margin: calc(8 * var(--u)) 0 calc(36 * var(--u));
-    font-size: max(1rem, calc(24 * var(--u)));
-  }
-
-  .products .wave {
-    left: calc(-500 * var(--u));
-    width: calc(2600 * var(--u));
-    height: calc(320 * var(--u));
-    margin-top: calc(60 * var(--u));
-    background-image: url("../_strand/desk-wave.webp");
+  .aims dd {
+    font-size: 17px;
   }
 }

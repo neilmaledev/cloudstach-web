@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
+import { GlassMark } from "@/components/glass-mark";
+import { SkySection } from "@/components/sky";
 import { site } from "@/content/site";
-import strand from "../_strand/strand.module.css";
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
@@ -11,27 +12,24 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className={`${strand.page} ${styles.contactPage}`}>
-      <div className={`${strand.stage} ${styles.layout}`}>
-        <div>
-          <div className={styles.intro}>
-            <h1>Contact us</h1>
-            <p>
-              Tell us about your business, a partnership idea or a question about CloudStach. We
-              will reply by email.
-            </p>
-            {site.email && (
-              <p>
-                You can also write to <a href={`mailto:${site.email}`}>{site.email}</a>
-              </p>
-            )}
-          </div>
-          <div className={`${strand.piece} ${styles.line}`} aria-hidden="true" />
-        </div>
-        <div className={`${strand.card} ${styles.form}`}>
-          <ContactForm />
-        </div>
+    <SkySection hour="blue" next="night" clouds="contact" className={styles.contact}>
+      <GlassMark scene="contact" />
+      <div className={styles.intro}>
+        <h1>Contact us</h1>
+        <p className="lead">
+          Tell us about your business, a partnership idea or a question about CloudStach. We will
+          reply by email.
+        </p>
+        {site.email && (
+          <p className="lead">
+            You can also write to{" "}
+            <a href={`mailto:${site.email}`} className="underline underline-offset-4">
+              {site.email}
+            </a>
+          </p>
+        )}
       </div>
-    </div>
+      <ContactForm />
+    </SkySection>
   );
 }

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import strand from "../_strand/strand.module.css";
+import { ClosingCall } from "@/components/closing-call";
+import { Glass } from "@/components/glass";
+import { GlassMark } from "@/components/glass-mark";
+import { PageHero } from "@/components/page-hero";
+import { SkySection } from "@/components/sky";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
@@ -31,56 +34,58 @@ const values = [
 
 export default function AboutPage() {
   return (
-    <div className={`${strand.page} ${styles.about}`}>
-      <div className={strand.stage}>
-        <section className={styles.intro}>
-          <h1 className={styles.title}>A product company from the Philippines.</h1>
-          <p className={styles.lead}>
-            CloudStach was started to build dependable software and stand behind it for the long
-            term.
+    <>
+      <PageHero
+        hour="noon"
+        next="morning"
+        clouds="about-hero"
+        title="A product company from the Philippines."
+        lead="CloudStach was started to build dependable software and stand behind it for the long term."
+      >
+        <GlassMark scene="about" />
+      </PageHero>
+
+      <SkySection
+        hour="morning"
+        previous="noon"
+        next="noon"
+        clouds="about-purpose"
+        className={styles.purpose}
+      >
+        <Glass bezel={44} bend={90} className={styles.mission}>
+          <h2>Our mission</h2>
+          <p>Build dependable software that makes everyday business work simpler.</p>
+        </Glass>
+        <Glass bezel={44} bend={90} blur={9} className={styles.vision}>
+          <h2>Our vision</h2>
+          <p>
+            To be a Philippine software company whose products organizations at home and abroad rely
+            on every day.
           </p>
-        </section>
+        </Glass>
+      </SkySection>
 
-        <div className={styles.purpose}>
-          <div className={`${strand.piece} ${styles.rope}`} aria-hidden="true" />
-          <section>
-            <h2 className={styles.label}>Our mission</h2>
-            <p className={styles.mission}>
-              Build dependable software that makes everyday business work simpler.
-            </p>
-          </section>
-          <section>
-            <h2 className={styles.label}>Our vision</h2>
-            <p className={styles.vision}>
-              To be a Philippine software company whose products organizations at home and abroad
-              rely on every day.
-            </p>
-          </section>
-        </div>
+      <SkySection
+        hour="noon"
+        previous="morning"
+        next="afternoon"
+        clouds="about-values"
+        className={styles.values}
+      >
+        <h2>What we value</h2>
+        <dl className={styles.chain}>
+          {values.map(({ term, detail }) => (
+            <Glass key={term} bezel={46} bend={90} blur={4} className={styles.link}>
+              <dt>{term}</dt>
+              <dd>{detail}</dd>
+            </Glass>
+          ))}
+        </dl>
+      </SkySection>
 
-        <section className={strand.columns}>
-          <h2>What we value</h2>
-          <dl>
-            {values.map(({ term, detail }) => (
-              <div key={term}>
-                <dt>{term}</dt>
-                <dd>{detail}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      </div>
-
-      <section className={styles.join}>
-        <div className={`${strand.stage} ${styles.joinInner}`}>
-          <h2>Interested in working with us?</h2>
-          <p>Tell us who you are and what you have in mind.</p>
-          <Link href="/contact" className={strand.button}>
-            Contact us
-          </Link>
-          <div className={`${strand.piece} ${styles.ends}`} aria-hidden="true" />
-        </div>
-      </section>
-    </div>
+      <ClosingCall previous="noon" clouds="about-join" title="Interested in working with us?">
+        Tell us who you are and what you have in mind.
+      </ClosingCall>
+    </>
   );
 }

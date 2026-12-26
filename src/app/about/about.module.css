@@ -1,171 +1,154 @@
-/* Sizes use the units explained in ../_strand/strand.module.css. */
-
-.about {
-  --rope: url("../_strand/mob-rope.webp");
-}
-
-[data-theme="dark"] .about {
-  --rope: url("../_strand/mob-rope-dark.webp");
-}
-
-.intro {
-  padding: calc(28 * var(--m)) calc(20 * var(--m)) 0;
-}
-
-.about .title {
-  font-size: calc(54 * var(--m));
-}
-
-.about .lead {
-  margin-top: calc(20 * var(--m));
-  font-size: max(1.0625rem, calc(18 * var(--m)));
-}
-
-/* Two strands twisted into one rope */
 .purpose {
-  position: relative;
-  padding: 0 calc(20 * var(--m));
+  padding-top: 70px;
+  padding-bottom: 150px;
 }
 
-.about .rope {
-  position: relative;
-  left: calc(-500 * var(--u) - 11 * var(--m));
-  width: calc(1890 * var(--u));
-  height: calc(510 * var(--u));
-  margin-top: calc(10 * var(--m));
-  background-image: var(--rope);
+.mission,
+.vision {
+  padding: 52px 56px 58px;
+  border-radius: 60px;
 }
 
-.about .label {
-  margin-top: calc(28 * var(--m));
-  color: var(--link);
-  font-size: max(1.25rem, calc(20 * var(--m)));
+.purpose h2 {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+
+.purpose p {
+  margin-top: 22px;
+  font-weight: 600;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+
+.mission {
+  width: 66%;
+}
+
+.mission p {
+  font-size: clamp(34px, 4.2vw, 62px);
+  line-height: 1.08;
+}
+
+.vision {
+  width: 58%;
+  margin: -46px 0 0 auto;
+}
+
+.vision p {
+  font-size: clamp(26px, 2.7vw, 39px);
+  line-height: 1.15;
+}
+
+.values {
+  padding-top: 100px;
+  padding-bottom: 170px;
+}
+
+/* Five circles that overlap by an eighth and fill the page's width. */
+.chain {
+  --size: calc((100vw - 2 * var(--pad)) / 4.5);
+  display: flex;
+  margin-top: 64px;
+}
+
+.link {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--size);
+  height: var(--size);
+  margin-right: calc(var(--size) / -8);
+  padding-inline: calc(var(--size) * 0.13);
+  border-radius: 50%;
+  text-align: center;
+}
+
+.link:nth-child(even) {
+  margin-top: calc(var(--size) / 3);
+}
+
+.link dt {
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.1;
   letter-spacing: -0.03em;
 }
 
-.about .mission {
-  margin-top: calc(12 * var(--m));
-  font-size: calc(42 * var(--m));
-  font-weight: 550;
-  line-height: 1;
-  letter-spacing: -0.047em;
+.link dd {
+  margin-top: 10px;
+  font-size: 15.5px;
+  line-height: 1.38;
 }
 
-.about .vision {
-  margin-top: calc(10 * var(--m));
-  font-size: max(1.125rem, calc(20 * var(--m)));
-  line-height: 1.4;
-}
-
-/* Two open ends */
-.join {
-  --focus: #0b1020;
-  --button: #0b1020;
-  --button-hover: #2a3352;
-  background: #ffc53a;
-  color: #0b1020;
-}
-
-.joinInner {
-  padding: calc(50 * var(--m)) calc(20 * var(--m)) 0;
-}
-
-.about .joinInner p {
-  margin: calc(14 * var(--m)) 0 calc(20 * var(--m));
-  color: #2e2812;
-}
-
-.about .ends {
-  position: relative;
-  left: calc(380 * var(--u) - 20 * var(--m));
-  width: calc(1030 * var(--u));
-  height: calc(300 * var(--u));
-  margin-top: calc(20 * var(--m));
-  background-image: url("../_strand/mob-ends.webp");
-}
-
-@media (width >= 64rem) {
-  .about {
-    --rope: url("../_strand/desk-rope.webp");
+/* Too narrow for a row of five: let them wrap instead of squeezing the text. */
+@media (width <= 1280px) {
+  .chain {
+    --size: 262px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+    padding-right: calc(var(--size) / 8);
   }
 
-  [data-theme="dark"] .about {
-    --rope: url("../_strand/desk-rope-dark.webp");
+  .link:nth-child(even) {
+    margin-top: 0;
   }
 
-  .intro {
-    min-height: calc(670 * var(--u));
-    padding: calc(100 * var(--u)) 0 0 calc(80 * var(--u));
+  .link:nth-child(n + 4) {
+    margin-top: calc(var(--size) / -8);
   }
+}
 
-  .about .title {
-    max-width: calc(1300 * var(--u));
-    font-size: calc(128 * var(--u));
-  }
-
-  .about .lead {
-    max-width: max(24rem, calc(620 * var(--u)));
-    margin-top: calc(56 * var(--u));
-    font-size: max(1.0625rem, calc(25 * var(--u)));
-  }
-
+@media (width <= 760px) {
   .purpose {
-    padding: calc(340 * var(--u)) 0 0 calc(84 * var(--u));
+    padding: 40px 14px 80px;
   }
 
-  .about .rope {
-    position: absolute;
-    margin: 0;
-    top: 0;
-    left: calc(-500 * var(--u));
-    width: calc(2600 * var(--u));
-    height: calc(1120 * var(--u));
+  .mission,
+  .vision {
+    width: auto;
+    padding: 32px 28px 36px;
+    border-radius: 44px;
   }
 
-  .purpose section {
-    position: relative;
+  .vision {
+    margin: -20px 0 0 24px;
+    padding-top: 44px;
   }
 
-  .about .label {
-    margin: 0;
-    font-size: max(1.375rem, calc(36 * var(--u)));
+  .values {
+    padding-top: 60px;
+    padding-bottom: 90px;
   }
 
-  .about .mission {
-    width: calc(1000 * var(--u));
-    margin: calc(22 * var(--u)) 0 calc(100 * var(--u));
-    font-size: calc(92 * var(--u));
-    line-height: 0.98;
-    text-wrap: balance;
+  .chain {
+    --size: 238px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    margin-top: 34px;
+    padding-right: 0;
   }
 
-  .about .vision {
-    max-width: max(28rem, calc(760 * var(--u)));
-    margin-top: calc(16 * var(--u));
-    font-size: max(1.125rem, calc(28 * var(--u)));
+  .link,
+  .link:nth-child(n + 4) {
+    margin: 0 0 -34px;
   }
 
-  .joinInner {
-    min-height: calc(720 * var(--u));
-    padding: calc(120 * var(--u)) 0 calc(60 * var(--u)) calc(80 * var(--u));
+  .link:nth-child(even) {
+    align-self: flex-end;
   }
 
-  .joinInner h2 {
-    max-width: calc(900 * var(--u));
+  .link dt {
+    font-size: 21px;
   }
 
-  .about .joinInner p {
-    margin: calc(40 * var(--u)) 0 calc(36 * var(--u));
-    font-size: max(1rem, calc(24 * var(--u)));
-  }
-
-  .about .ends {
-    position: absolute;
-    top: calc(340 * var(--u));
-    left: calc(980 * var(--u));
-    width: calc(1120 * var(--u));
-    height: calc(300 * var(--u));
-    margin: 0;
-    background-image: url("../_strand/desk-ends.webp");
+  .link dd {
+    font-size: 15px;
   }
 }

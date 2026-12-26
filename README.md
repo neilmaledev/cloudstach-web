@@ -22,8 +22,12 @@ Open http://localhost:3000. Without the email settings, the contact form shows i
 | Product list | `src/content/products.ts` |
 | Contact form options and rules | `src/content/contact.ts` |
 | Page text | `src/app/<page>/page.tsx` |
-| Colors | `src/app/globals.css` |
-| Strand artwork and shared layout | `src/app/_strand/` |
+| Colors, sky colors for each hour, shared glass styles | `src/app/globals.css` |
+| Which hour the header and footer continue on each page | `src/content/skies.ts` |
+| Cloud pictures and their positions | `src/art/` |
+| Glass logo | `src/components/glass-mark/` |
+
+Each section of a page is a `SkySection` with an hour of the day. Dark mode shows the same pages after sunset. Glass bends light in Chrome, Edge and other Chromium browsers, and is plain frosted glass elsewhere.
 
 ## Check changes
 
