@@ -1,0 +1,17 @@
+.call {
+  padding-top: 130px;
+  padding-bottom: 150px;
+  text-align: center;
+}
+
+.call p {
+  max-width: 500px;
+  margin: 20px auto 34px;
+  text-wrap: balance;
+}
+
+@media (width <= 760px) {
+  .call {
+    padding-block: 90px;
+  }
+}

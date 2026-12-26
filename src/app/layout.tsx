@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Outfit } from "next/font/google";
+import { Onest } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-// The same style of letterforms as the CloudStach wordmark.
-const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"] });
+const onest = Onest({ variable: "--font-onest", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -28,7 +26,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-theme="light"
-      className={`${geistSans.variable} ${outfit.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${onest.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -42,10 +41,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
-          {children}
-        </main>
-        <SiteFooter />
+        {/* Clouds drift past the edges of their section; the clip stops them at the page's. */}
+        <div className="flex flex-1 flex-col overflow-clip">
+          <main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+            {children}
+          </main>
+          <SiteFooter />
+        </div>
       </body>
     </html>
   );

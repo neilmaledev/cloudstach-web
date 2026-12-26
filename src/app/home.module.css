@@ -1,0 +1,170 @@
+.hero {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(720px, 100svh, 1200px);
+  padding-top: 130px;
+  padding-bottom: 92px;
+}
+
+.copy {
+  position: relative;
+  max-width: 700px;
+}
+
+.copy h1 {
+  max-width: 6.3em;
+}
+
+.copy p {
+  max-width: 500px;
+  margin-top: 28px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 38px;
+}
+
+.make {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 88px;
+  align-items: end;
+  padding-block: 150px;
+}
+
+.make h2 {
+  font-size: clamp(38px, 5vw, 74px);
+}
+
+.make p + p {
+  margin-top: 20px;
+}
+
+.how {
+  padding-top: 110px;
+  padding-bottom: 170px;
+}
+
+.product {
+  padding-top: 110px;
+  padding-bottom: 130px;
+}
+
+.values {
+  padding-top: 120px;
+  padding-bottom: 140px;
+}
+
+.values dl {
+  margin-top: 56px;
+}
+
+.values dl div {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 48px;
+  align-items: baseline;
+  padding-block: 17px;
+}
+
+.values dt {
+  font-size: clamp(28px, 3.4vw, 48px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.values dd {
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 580px);
+  gap: 72px;
+  align-items: start;
+  padding-top: 120px;
+  padding-bottom: 110px;
+}
+
+.contact > h2 {
+  font-size: clamp(40px, 5vw, 72px);
+}
+
+@media (width <= 1000px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+}
+
+@media (width <= 760px) {
+  .hero {
+    align-items: flex-start;
+    min-height: 844px;
+    padding-top: 108px;
+    padding-bottom: 40px;
+  }
+
+  .copy h1 {
+    font-size: 55px;
+  }
+
+  .copy p {
+    margin-top: 18px;
+  }
+
+  .actions {
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .make {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 90px;
+  }
+
+  .how {
+    padding-top: 70px;
+    padding-bottom: 90px;
+  }
+
+  .product {
+    padding: 70px 14px 80px;
+  }
+
+  .values {
+    padding-top: 70px;
+    padding-bottom: 80px;
+  }
+
+  .values dl {
+    margin-top: 34px;
+  }
+
+  .values dl div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding-block: 13px;
+  }
+
+  .values dd {
+    font-size: 17px;
+  }
+
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding: 80px 14px 60px;
+  }
+
+  .contact > h2 {
+    padding-inline: 10px;
+  }
+}

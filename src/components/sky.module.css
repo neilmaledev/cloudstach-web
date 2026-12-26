@@ -1,0 +1,75 @@
+/* No specificity, so a page's own padding always wins, whichever file loads first. */
+:where(.section) {
+  position: relative;
+  padding-inline: var(--pad);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Overlaps the next section by a pixel so no seam can show between them. */
+.sky {
+  --m: min(40%, 380px);
+  position: absolute;
+  inset: 0 0 -1px;
+  z-index: -2;
+  background: linear-gradient(
+    color-mix(in srgb, var(--prev), var(--top)) 0%,
+    color-mix(in srgb, var(--prev) 16%, var(--top)) calc(var(--m) * 0.5),
+    var(--top) var(--m),
+    color-mix(in srgb, var(--end) 16%, var(--top)) calc(var(--m) * 0.5 + 25%),
+    color-mix(in srgb, var(--end), var(--top)) 50%,
+    color-mix(in srgb, var(--top) 16%, var(--end)) calc(75% - var(--m) * 0.5),
+    var(--end) calc(100% - var(--m)),
+    color-mix(in srgb, var(--next) 16%, var(--end)) calc(100% - var(--m) * 0.5),
+    color-mix(in srgb, var(--next), var(--end)) 100%
+  );
+}
+
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../art/stars.webp") center top / 640px;
+  mask-image: linear-gradient(
+    rgb(0 0 0 / calc((var(--stars-prev) + var(--stars)) / 2)) 0%,
+    rgb(0 0 0 / var(--stars)) var(--m),
+    rgb(0 0 0 / var(--stars)) calc(100% - var(--m)),
+    rgb(0 0 0 / calc((var(--stars-next) + var(--stars)) / 2)) 100%
+  );
+}
+
+/* Placed from the middle of the section, in units of the 1440px or 390px drawing. */
+.clouds {
+  --u: max(100vw / 1440, 1px);
+  position: absolute;
+  z-index: -1;
+  left: calc(50% + var(--wide-x) * var(--u));
+  top: calc(50% + var(--wide-y) * var(--u));
+  width: calc(var(--wide-w) * var(--u));
+  height: calc(var(--wide-h) * var(--u));
+}
+
+.clouds img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* Dark enough for light text to stay readable where it crosses a cloud. */
+.dim img {
+  filter: brightness(0.68);
+}
+
+@media (width <= 760px) {
+  .clouds {
+    --u: calc(100vw / 390);
+    left: calc(50% + var(--tall-x) * var(--u));
+    top: calc(50% + var(--tall-y) * var(--u));
+    width: calc(var(--tall-w) * var(--u));
+    height: calc(var(--tall-h) * var(--u));
+  }
+}

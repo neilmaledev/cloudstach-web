@@ -1,6 +1,10 @@
-import type { ReactNode } from "react";
-import strand from "@/app/_strand/strand.module.css";
+import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
+import { Glass } from "./glass";
+import { LegalContents } from "./legal-contents";
 import styles from "./legal-page.module.css";
+import { SkySection } from "./sky";
+
+const slug = (text: string) => text.toLowerCase().replace(/[^a-z]+/g, "-");
 
 export function LegalPage({
   title,
@@ -11,13 +15,26 @@ export function LegalPage({
   updated: string;
   children: ReactNode;
 }) {
+  const headings: { id: string; label: string }[] = [];
+  const text = Children.map(children, (child) => {
+    if (!isValidElement(child) || child.type !== "h2") return child;
+    const heading = child as ReactElement<{ id?: string; children: string }>;
+    const label = heading.props.children;
+    const id = `${slug(title)}-${slug(label)}`;
+    headings.push({ id, label });
+    return cloneElement(heading, { id });
+  });
+
   return (
-    <div className={`${strand.page} ${styles.legal}`}>
-      <div className={`${strand.stage} ${styles.layout}`}>
+    <SkySection hour="haze" clouds="legal" className={styles.legal}>
+      <header>
         <h1>{title}</h1>
-        <p className={styles.updated}>Last updated {updated}</p>
-        <div className={styles.text}>{children}</div>
-      </div>
-    </div>
+        <p>Last updated {updated}</p>
+      </header>
+      <LegalContents headings={headings} />
+      <Glass blur={14} className={styles.sheet}>
+        {text}
+      </Glass>
+    </SkySection>
   );
 }

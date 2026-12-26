@@ -40,23 +40,35 @@ test("unknown pages return a 404", async ({ page }) => {
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
-test("navigation reaches each main page", async ({ page, isMobile }) => {
+test("navigation reaches each main page and marks it", async ({ page }) => {
   await page.goto("/");
   for (const name of ["About", "Products", "Contact"]) {
-    if (isMobile) await page.getByRole("button", { name: "Menu" }).click();
-    await page.getByRole("banner").getByRole("link", { name, exact: true }).click();
+    // Phones show the tab bar and larger screens the top bar, never both.
+    const link = page.getByRole("banner").getByRole("link", { name, exact: true });
+    await link.click();
     await expect(page).toHaveURL(`/${name.toLowerCase()}`);
-    if (isMobile) await expect(page.getByRole("button", { name: "Menu" })).toBeVisible();
+    await expect(link).toHaveAttribute("aria-current", "page");
   }
 });
 
-test("Escape closes the mobile menu", async ({ page, isMobile }) => {
-  test.skip(!isMobile);
+test("a page still works when the visitor comes back to it", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Menu" }).click();
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("navigation", { name: "Mobile" })).toBeHidden();
-  await expect(page.getByRole("button", { name: "Menu" })).toBeFocused();
+  const bar = page.getByRole("banner");
+  await bar.getByRole("link", { name: "Contact", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Contact us");
+  // The homepage and its form are still in the document, hidden.
+  await page.getByText("Name", { exact: true }).locator("visible=true").click();
+  await expect(page.getByRole("textbox", { name: "Name" })).toBeFocused();
+  await bar.getByRole("link", { name: "CloudStach home" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Everyday work, made simpler.");
+});
+
+test("the header turns light over the dark end of the homepage", async ({ page }) => {
+  await page.goto("/");
+  const logo = page.getByRole("link", { name: "CloudStach home" });
+  await expect(logo).toHaveCSS("color", "rgb(11, 16, 32)");
+  await page.getByRole("contentinfo").scrollIntoViewIfNeeded();
+  await expect(logo).toHaveCSS("color", "rgb(244, 247, 255)");
 });
 
 test.describe("on a device that prefers dark", () => {

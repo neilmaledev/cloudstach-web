@@ -5,66 +5,159 @@
 :root {
   color-scheme: light;
   --canvas: #e3eaf4;
-  --surface: #d2dced;
   --ink: #0b1020;
-  --muted: #46526b;
-  --line: #b9c6da;
-  --field: #7d879c;
-  --link: #0050e6;
+  --muted: #2c3853;
+  --link: #0047d6;
   --danger: #b42318;
-  --focus: var(--link);
-  /* A page can recolor the footer to continue its last section. */
-  --footer: var(--canvas);
-  --footer-ink: var(--ink);
-  /* Side margin that lines the header and footer up with the artwork's page. */
-  --edge: max(1.25rem, calc((100vw - 390px * 1.3) / 2 + 26px));
+  --focus: #0a5cff;
+  /* Glass: its tint, its bright rim and the fainter stretch between. */
+  --tint: rgb(255 255 255 / 0.34);
+  --rim: rgb(255 255 255 / 0.95);
+  --rim-soft: rgb(255 255 255 / 0.18);
+  --drop: rgb(255 255 255 / 0.5);
+  --drop-rim: rgb(255 255 255 / 0.75);
+  /* Page margin. */
+  --pad: max(24px, calc((100vw - 1240px) / 2));
+
+  /* Hours of the day: sky at the top, sky at the end, and how many stars show. */
+  --dawn-top: #8fbde9;
+  --dawn-end: #ffdcc4;
+  --dawn-stars: 0;
+  --sunrise-top: #a8c8ea;
+  --sunrise-end: #ffc7a3;
+  --sunrise-stars: 0;
+  --morning-top: #6fb4f2;
+  --morning-end: #a5d3f8;
+  --morning-stars: 0;
+  --noon-top: #5aa8f3;
+  --noon-end: #93cbf9;
+  --noon-stars: 0;
+  --afternoon-top: #a9d2f3;
+  --afternoon-end: #ffe3b8;
+  --afternoon-stars: 0;
+  --late-top: #ffe3b8;
+  --late-end: #ffd2a0;
+  --late-stars: 0;
+  --sunset-top: #ffc48a;
+  --sunset-end: #f0705c;
+  --sunset-stars: 0;
+  --dusk-top: #7a3f6e;
+  --dusk-end: #1d2c66;
+  --dusk-stars: 0;
+  --blue-top: #132a6e;
+  --blue-end: #34539c;
+  --blue-stars: 0.35;
+  --night-top: #0c1640;
+  --night-end: #070c22;
+  --night-stars: 1;
+  --haze-top: #cfe0f1;
+  --haze-end: #eef3f8;
+  --haze-stars: 0;
 }
 
-@media (width >= 64rem) {
+@media (width > 760px) {
   :root {
-    --edge: calc((100vw - 1600 * min(100vw / 1600, 1.1px)) / 2 + 80 * min(100vw / 1600, 1.1px));
+    --pad: max(56px, calc((100vw - 1240px) / 2));
   }
 }
 
+/* Anything that sits on a dark sky, in either theme. */
+.night,
 [data-theme="dark"] {
   color-scheme: dark;
+  --ink: #f4f7ff;
+  --muted: #dde5fa;
+  --link: #a9c9ff;
+  --danger: #ffb0a6;
+  --focus: #a9c9ff;
+  --tint: rgb(24 38 88 / 0.36);
+  --rim: rgb(255 255 255 / 0.62);
+  --rim-soft: rgb(255 255 255 / 0.08);
+  --drop: rgb(160 185 255 / 0.2);
+  --drop-rim: rgb(255 255 255 / 0.35);
+}
+
+/* Dark mode is the same day after sunset. */
+[data-theme="dark"] {
   --canvas: #0b1020;
-  --surface: #151e38;
-  --ink: #f1f4fa;
-  --muted: #abb5ca;
-  --line: #28324d;
-  --field: #76829d;
-  --link: #82adff;
-  --danger: #ff9c92;
+  --dawn-top: var(--blue-top);
+  --dawn-end: var(--blue-end);
+  --dawn-stars: var(--blue-stars);
+  --sunrise-top: var(--blue-top);
+  --sunrise-end: var(--blue-end);
+  --sunrise-stars: var(--blue-stars);
+  --noon-top: var(--blue-top);
+  --noon-end: var(--blue-end);
+  --noon-stars: var(--blue-stars);
+  --sunset-top: var(--blue-top);
+  --sunset-end: var(--blue-end);
+  --sunset-stars: var(--blue-stars);
+  --morning-top: var(--night-top);
+  --morning-end: var(--night-end);
+  --morning-stars: 1;
+  --afternoon-top: var(--night-top);
+  --afternoon-end: var(--night-end);
+  --afternoon-stars: 1;
+  --late-top: var(--night-top);
+  --late-end: var(--night-end);
+  --late-stars: 1;
+  --dusk-top: var(--night-top);
+  --dusk-end: var(--night-end);
+  --dusk-stars: 1;
+  --haze-top: var(--night-top);
+  --haze-end: var(--night-end);
+  --haze-stars: 1;
 }
 
 @theme inline {
   --color-canvas: var(--canvas);
-  --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-field: var(--field);
   --color-link: var(--link);
   --color-danger: var(--danger);
-  /* Fixed colors: the same in both themes. */
-  --color-brand: #0a5cff;
-  --color-brand-strong: #0047d6;
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-display: var(--font-outfit), var(--font-geist-sans), system-ui, sans-serif;
+  --font-sans: var(--font-onest), system-ui, sans-serif;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background: var(--canvas);
     color: var(--ink);
+    font-size: 18px;
+    line-height: 1.55;
     overflow-x: clip;
   }
 
   h1,
   h2,
   h3 {
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
     text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(50px, 7.4vw, 108px);
+    line-height: 0.96;
+    letter-spacing: -0.052em;
+  }
+
+  h2 {
+    font-size: clamp(36px, 4.3vw, 62px);
+  }
+
+  h3 {
+    font-size: 24px;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   :focus-visible {
@@ -73,8 +166,133 @@
   }
 
   ::selection {
-    background: #ffc53a;
-    color: #0b1020;
+    background: #0a5cff;
+    color: #fff;
+  }
+}
+
+@layer components {
+  .night {
+    color: var(--ink);
+  }
+
+  .lead {
+    font-size: clamp(19px, 1.6vw, 23px);
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  /* Frosted by default. In Chromium, <Glass> swaps in a filter that also bends light at the rim. */
+  .glass {
+    position: relative;
+    border-radius: 44px;
+    background: var(--tint);
+    -webkit-backdrop-filter: blur(var(--blur, 11px)) saturate(1.5);
+    backdrop-filter: blur(var(--blur, 11px)) saturate(1.5);
+    box-shadow:
+      0 24px 60px -18px rgb(18 32 84 / 0.28),
+      0 3px 10px rgb(18 32 84 / 0.07),
+      inset 0 0 22px rgb(255 255 255 / 0.16);
+  }
+
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.6px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      128deg,
+      var(--rim),
+      var(--rim-soft) 32%,
+      var(--rim-soft) 64%,
+      var(--rim)
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  .pill {
+    border-radius: 99px;
+  }
+
+  /* The droplet that slides under the item you point at. */
+  .drop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 99px;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--drop);
+    box-shadow:
+      inset 0 0 0 1.2px var(--drop-rim),
+      0 4px 14px rgb(18 32 84 / 0.14);
+    transition:
+      transform 0.55s cubic-bezier(0.3, 1.45, 0.45, 1),
+      width 0.45s cubic-bezier(0.3, 1.3, 0.45, 1),
+      height 0.4s,
+      opacity 0.2s;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    padding: 0 32px;
+    border-radius: 99px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(180deg, #2f74f5, #0a5cff 46%, #004be0);
+    box-shadow:
+      inset 0 1.5px 1px rgb(255 255 255 / 0.65),
+      inset 0 -8px 14px rgb(120 180 255 / 0.3),
+      0 14px 30px -8px rgb(10 92 255 / 0.55);
+    transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
+  }
+
+  .btn:active {
+    transform: scale(1.05, 0.93);
+  }
+
+  .btn:disabled {
+    cursor: progress;
+    filter: saturate(0.5);
+  }
+
+  .btn-clear {
+    color: var(--ink);
+    background: none;
+    box-shadow: none;
+  }
+
+  @media (width <= 760px) {
+    body {
+      font-size: 17px;
+    }
+
+    .btn {
+      min-height: 54px;
+      padding: 0 24px;
+      font-size: 17px;
+    }
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --tint: rgb(255 255 255 / 0.88);
+  }
+
+  .night,
+  [data-theme="dark"] {
+    --tint: rgb(18 28 66 / 0.92);
   }
 }
 
@@ -82,5 +300,6 @@
   * {
     animation: none !important;
     transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

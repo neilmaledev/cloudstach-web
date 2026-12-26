@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
+import { Glass } from "@/components/glass";
+import { GlassMark } from "@/components/glass-mark";
 import { ProductTrack } from "@/components/product-track";
+import { SkySection } from "@/components/sky";
+import { StepRail } from "@/components/step-rail";
 import { products } from "@/content/products";
-import styles from "./_strand/strand.module.css";
+import styles from "./home.module.css";
 
 const steps = [
   {
@@ -39,88 +43,100 @@ const values = [
   { term: "Think long term", detail: "We make choices we can support for years." },
 ];
 
-/**
- * A knot at the top comes undone as the page goes on. The strand is drawn in
- * pieces joined by straight runs, so it follows the text whatever its length.
- */
+/** One working day: the sky goes from sunrise at the top to night at the contact form. */
 export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <div className={styles.stage}>
-        <section className={styles.hero}>
-          <div className={styles.heroText}>
-            <h1>Everyday work, made simpler.</h1>
-            <p>
-              CloudStach is a software product company from the Philippines. We build, own and run
-              software that takes the knots out of running a business.
-            </p>
-            <div className={styles.actions}>
-              <a href="#contact" className={styles.button}>
-                Contact us
-              </a>
-              <Link href="/products" className={styles.link}>
+    <>
+      <SkySection hour="sunrise" next="morning" clouds="home-hero" className={styles.hero}>
+        <GlassMark scene="home" />
+        <div className={styles.copy}>
+          <h1>Everyday work, made simpler.</h1>
+          <p className="lead">
+            CloudStach is a software product company from the Philippines. We build, own and run
+            software that takes the knots out of running a business.
+          </p>
+          <div className={styles.actions}>
+            <a href="#contact" className="btn">
+              Contact us
+            </a>
+            <Glass className="pill">
+              <Link href="/products" className="btn btn-clear">
                 See what we are building
               </Link>
+            </Glass>
+          </div>
+        </div>
+      </SkySection>
+
+      <SkySection
+        hour="morning"
+        previous="sunrise"
+        next="afternoon"
+        clouds="home-make"
+        className={styles.make}
+      >
+        <h2>We make our own products, and we look after them.</h2>
+        <div>
+          <p className="lead">
+            We do not take on custom projects or resell other companies&rsquo; software. One team is
+            responsible from first design to daily operation.
+          </p>
+          <p className="lead">
+            Our products are offered by subscription. Customers use them, and we take care of
+            hosting, updates and support.
+          </p>
+        </div>
+      </SkySection>
+
+      <SkySection
+        hour="afternoon"
+        previous="morning"
+        next="sunset"
+        clouds="home-how"
+        className={styles.how}
+      >
+        <h2>How we work</h2>
+        <StepRail steps={steps} />
+      </SkySection>
+
+      <SkySection
+        hour="sunset"
+        previous="afternoon"
+        next="dusk"
+        clouds="home-product"
+        className={styles.product}
+      >
+        <ProductTrack title="Our first product is on its way." product={products[0]} />
+      </SkySection>
+
+      <SkySection
+        hour="dusk"
+        previous="sunset"
+        next="night"
+        clouds="home-values"
+        className={styles.values}
+      >
+        <h2>What we hold to</h2>
+        <dl>
+          {values.map(({ term, detail }) => (
+            <div key={term}>
+              <dt>{term}</dt>
+              <dd>{detail}</dd>
             </div>
-          </div>
-          <div className={styles.knot} aria-hidden="true" />
-        </section>
+          ))}
+        </dl>
+      </SkySection>
 
-        <section className={styles.make}>
-          <h2>We make our own products, and we look after them.</h2>
-          <div className={styles.makeText}>
-            <p>
-              We do not take on custom projects or resell other companies&rsquo; software. One team
-              is responsible from first design to daily operation.
-            </p>
-            <p>
-              Our products are offered by subscription. Customers use them, and we take care of
-              hosting, updates and support.
-            </p>
-          </div>
-        </section>
-
-        <section className={styles.how}>
-          <div className={styles.run} aria-hidden="true" />
-          <div className={styles.howTitle}>
-            <h2>How we work</h2>
-          </div>
-          <ol className={styles.steps}>
-            {steps.map(({ term, detail }) => (
-              <li key={term}>
-                <h3>{term}</h3>
-                <p>{detail}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </div>
-
-      <ProductTrack title="Our first product is on its way." product={products[0]} />
-
-      <div className={styles.stage}>
-        <section className={styles.values}>
-          <h2>What we hold to</h2>
-          <dl>
-            {values.map(({ term, detail }) => (
-              <div key={term}>
-                <dt>{term}</dt>
-                <dd>{detail}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section id="contact" className={styles.contact}>
-          <div>
-            <div className={styles.mark} aria-hidden="true" />
-            <h2>Tell us what takes longer than it should.</h2>
-          </div>
-          <div className={styles.card}>
-            <ContactForm />
-          </div>
-        </section>
-      </div>
-    </div>
+      <SkySection
+        id="contact"
+        hour="night"
+        previous="dusk"
+        clouds="home-contact"
+        className={styles.contact}
+      >
+        <h2>Tell us what takes longer than it should.</h2>
+        <ContactForm />
+      </SkySection>
+    </>
   );
 }

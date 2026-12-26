@@ -1,13 +1,21 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { skyFor } from "@/content/skies";
 import { legalNavigation, navigation, site } from "@/content/site";
+import { isDark, SkyBackdrop } from "./sky";
 
 export function SiteFooter() {
+  const { last, footer } = skyFor(usePathname());
   return (
-    <footer className="bg-(--footer) text-(--footer-ink) [--focus:var(--footer-ink)]">
-      <div className="px-(--edge) flex flex-col gap-8 py-12 md:flex-row md:items-center md:justify-between md:py-16">
-        <p className="font-display text-2xl font-semibold tracking-tight">
-          {site.name}, Philippines
-        </p>
+    <footer
+      data-dark={isDark(footer) || undefined}
+      className={`relative ${isDark(footer) ? "night" : ""}`}
+    >
+      <SkyBackdrop hour={footer} previous={last} />
+      <div className="flex flex-col gap-4 px-(--pad) pt-14 pb-32 text-base md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-8 md:pb-12">
+        <p className="text-[22px] font-semibold tracking-[-0.03em]">{site.name}, Philippines</p>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-7">
           {[...navigation, ...legalNavigation].map(({ href, label }) => (
             <Link
