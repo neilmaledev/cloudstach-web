@@ -1,54 +1,29 @@
-/* Sizes use the units explained in ./_strand/strand.module.css. */
-
 .missing {
-  --gap: url("./_strand/mob-gap.webp");
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 900px;
+  padding-bottom: 110px;
+  text-align: center;
 }
 
-[data-theme="dark"] .missing {
-  --gap: url("./_strand/mob-gap-dark.webp");
-}
-
-.text {
-  padding: calc(28 * var(--m)) calc(20 * var(--m)) 0;
-}
-
-.missing .text p {
-  margin: calc(20 * var(--m)) 0 calc(24 * var(--m));
-  font-size: max(1.0625rem, calc(18 * var(--m)));
-}
-
-/* Two strands that do not meet */
-.missing .gap {
+.missing > :is(h1, p, a) {
   position: relative;
-  left: calc(-480 * var(--u));
-  width: calc(1890 * var(--u));
-  height: calc(420 * var(--u));
-  margin-top: calc(40 * var(--m));
-  background-image: var(--gap);
 }
 
-@media (width >= 64rem) {
+.missing h1 {
+  font-size: clamp(46px, 6.6vw, 92px);
+}
+
+.missing p {
+  margin: 20px 0 32px;
+}
+
+@media (width <= 760px) {
   .missing {
-    --gap: url("./_strand/desk-gap.webp");
-  }
-
-  [data-theme="dark"] .missing {
-    --gap: url("./_strand/desk-gap-dark.webp");
-  }
-
-  .text {
-    padding: calc(100 * var(--u)) calc(80 * var(--u)) 0;
-  }
-
-  .missing .text p {
-    margin: calc(40 * var(--u)) 0 calc(36 * var(--u));
-    font-size: max(1.0625rem, calc(25 * var(--u)));
-  }
-
-  .missing .gap {
-    left: calc(-500 * var(--u));
-    width: calc(2600 * var(--u));
-    height: calc(450 * var(--u));
-    margin-top: calc(20 * var(--u));
+    min-height: 844px;
+    padding-bottom: 70px;
   }
 }
