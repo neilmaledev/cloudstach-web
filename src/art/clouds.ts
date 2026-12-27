@@ -231,7 +231,12 @@ export const clouds = {
     },
   },
   missing: {
+    // The About page's daytime clouds. The missing pictures are drawn for a night sky.
     light: {
+      wide: { image: aboutValuesLightWide, box: [-720, -117, 1440, 413] },
+      tall: { image: aboutValuesLightTall, box: [-195, -220, 390, 456.5] },
+    },
+    dark: {
       wide: { image: missingLightWide, box: [-720, -261, 1440, 557] },
       tall: { image: missingLightTall, box: [-195, -168.5, 390, 405] },
     },

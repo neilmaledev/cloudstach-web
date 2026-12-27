@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { navigation } from "@/content/site";
-import { skyFor } from "@/content/skies";
 import { useDroplet } from "@/lib/use-droplet";
 import { Glass } from "./glass";
 import { Logo } from "./logo";
@@ -52,7 +51,7 @@ function useOnDark(pathname: string) {
     };
   }, [pathname]);
 
-  return seen.pathname === pathname ? seen.dark : Boolean(skyFor(pathname).opensDark);
+  return seen.pathname === pathname && seen.dark;
 }
 
 export function SiteHeader() {
