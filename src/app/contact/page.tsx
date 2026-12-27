@@ -7,7 +7,7 @@ import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with CloudStach about our products, partnerships or general questions.",
+  description: "Get in touch with CloudStach about a custom project, our products, partnerships or general questions.",
 };
 
 export default function ContactPage() {
@@ -17,8 +17,8 @@ export default function ContactPage() {
       <div className={styles.intro}>
         <h1>Contact us</h1>
         <p className="lead">
-          Tell us about your business, a partnership idea or a question about CloudStach. We will
-          reply by email.
+          Tell us about a project you have in mind, a problem in your business, a partnership idea
+          or a question about CloudStach. We will reply by email.
         </p>
         {site.email && (
           <p className="lead">

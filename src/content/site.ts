@@ -3,7 +3,7 @@ const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const site = {
   name: "CloudStach",
   description:
-    "CloudStach is a technology product company. We build, own and operate software products for modern businesses.",
+    "CloudStach is a software company from the Philippines. We take on custom projects and build our own software products for modern businesses.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
     (vercelHost ? `https://${vercelHost}` : "http://localhost:3000"),

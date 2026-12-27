@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const inquiryTypes = [
   "General inquiry",
+  "Custom project",
   "Business customer",
   "Partnership",
   "Careers",

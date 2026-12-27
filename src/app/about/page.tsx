@@ -9,7 +9,7 @@ import styles from "./about.module.css";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "CloudStach is a Philippine technology product company that builds, owns and operates its own software.",
+    "CloudStach is a Philippine software company that takes on custom projects and builds its own products.",
 };
 
 const values = [
@@ -39,8 +39,8 @@ export default function AboutPage() {
         hour="noon"
         next="morning"
         clouds="about-hero"
-        title="A product company from the Philippines."
-        lead="CloudStach was started to build dependable software and stand behind it for the long term."
+        title="A software company from the Philippines."
+        lead="We work with businesses to turn their ideas into working software, and we build products of our own."
       >
         <GlassMark scene="about" />
       </PageHero>
