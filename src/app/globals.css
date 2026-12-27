@@ -16,6 +16,12 @@
   --rim-soft: rgb(255 255 255 / 0.18);
   --drop: rgb(255 255 255 / 0.5);
   --drop-rim: rgb(255 255 255 / 0.75);
+  /* The contact form: its panel, and the fields on it. */
+  --panel: rgb(255 255 255 / 0.62);
+  --field: rgb(255 255 255 / 0.66);
+  --field-rim: rgb(11 16 32 / 0.55);
+  --option: #fff;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230b1020' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
   /* Page margin. */
   --pad: max(24px, calc((100vw - 1240px) / 2));
 
@@ -75,6 +81,11 @@
   --rim-soft: rgb(255 255 255 / 0.08);
   --drop: rgb(160 185 255 / 0.2);
   --drop-rim: rgb(255 255 255 / 0.35);
+  --panel: rgb(14 24 64 / 0.6);
+  --field: rgb(6 14 44 / 0.42);
+  --field-rim: rgb(214 226 255 / 0.62);
+  --option: #0c1640;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
 }
 
 /* Dark mode is the same day after sunset. */
