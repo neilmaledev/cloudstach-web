@@ -10,7 +10,7 @@ const onest = Onest({ variable: "--font-onest", subsets: ["latin"] });
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "CloudStach | Software products for modern businesses",
+    default: "CloudStach | Custom software and products for modern businesses",
     template: "%s | CloudStach",
   },
   description: site.description,

@@ -48,6 +48,11 @@ test("sends a valid inquiry with the visitor as reply-to", async () => {
   expect(send.mock.calls[0][0].text).toContain(valid.message);
 });
 
+test("accepts a custom project inquiry", async () => {
+  expect((await submit({ ...valid, type: "Custom project" })).status).toBe("sent");
+  expect(send.mock.calls[0][0].subject).toBe("Custom project from Ana Cruz");
+});
+
 test("reports each invalid field and keeps what was typed", async () => {
   const state = await submit({ ...valid, name: "  ", email: "nope", type: "Other", message: "Hi" });
   expect(state.status).toBe("invalid");

@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const pages = [
   ["/", "Everyday work, made simpler."],
-  ["/about", "A product company from the Philippines."],
+  ["/about", "A software company from the Philippines."],
   ["/products", "Products we build, own and operate."],
   ["/contact", "Contact us"],
   ["/privacy", "Privacy Policy"],
