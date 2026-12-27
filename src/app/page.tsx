@@ -19,7 +19,7 @@ const steps = [
   },
   {
     term: "Stay responsible",
-    detail: "We run what we release. When something needs fixing, we fix it.",
+    detail: "We hand custom projects over to you ready to use. We run and maintain our own products.",
   },
 ];
 
@@ -38,7 +38,7 @@ const values = [
   },
   {
     term: "Own the outcome",
-    detail: "We run what we build, and we answer for it when it fails.",
+    detail: "We answer for the quality of what we build, whether we run it or hand it over to you.",
   },
   { term: "Think long term", detail: "We make choices we can support for years." },
 ];
