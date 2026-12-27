@@ -52,8 +52,8 @@ export default function HomePage() {
         <div className={styles.copy}>
           <h1>Everyday work, made simpler.</h1>
           <p className="lead">
-            CloudStach is a software product company from the Philippines. We build, own and run
-            software that takes the knots out of running a business.
+            CloudStach is a software company from the Philippines. We turn your ideas into working
+            software, and build products of our own that take the knots out of running a business.
           </p>
           <div className={styles.actions}>
             <a href="#contact" className="btn">
@@ -75,15 +75,16 @@ export default function HomePage() {
         clouds="home-make"
         className={styles.make}
       >
-        <h2>We make our own products, and we look after them.</h2>
+        <h2>Bring us your idea. We will build it with you.</h2>
         <div>
           <p className="lead">
-            We do not take on custom projects or resell other companies&rsquo; software. One team is
-            responsible from first design to daily operation.
+            We take on custom projects. Tell us the problem you need solved or the idea you have in
+            mind, and we will use our software development experience to turn it into a working
+            solution, together with you.
           </p>
           <p className="lead">
-            Our products are offered by subscription. Customers use them, and we take care of
-            hosting, updates and support.
+            We also make our own products, offered by subscription. Customers use them, and we take
+            care of hosting, updates and support.
           </p>
         </div>
       </SkySection>
