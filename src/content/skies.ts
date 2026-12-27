@@ -5,7 +5,7 @@ const pages: Record<string, { opensDark?: boolean; last: Hour; footer: Hour }> =
   "/": { last: "night", footer: "night" },
   "/about": { last: "afternoon", footer: "late" },
   "/products": { last: "afternoon", footer: "late" },
-  "/contact": { opensDark: true, last: "blue", footer: "night" },
+  "/contact": { last: "dawn", footer: "late" },
   "/privacy": { last: "haze", footer: "haze" },
   "/terms": { last: "haze", footer: "haze" },
 };

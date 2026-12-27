@@ -1,6 +1,6 @@
 /* Denser than other glass, for the small text. */
 .panel {
-  --tint: rgb(14 24 64 / 0.6);
+  --tint: var(--panel);
   padding: 44px;
   border-radius: 56px;
 }
@@ -30,9 +30,9 @@
   display: block;
   width: 100%;
   padding: 15px 20px;
-  border: 1.5px solid rgb(214 226 255 / 0.62);
+  border: 1.5px solid var(--field-rim);
   border-radius: 22px;
-  background: rgb(6 14 44 / 0.42);
+  background: var(--field);
   color: var(--ink);
   font-size: 17px;
   line-height: 1.4;
@@ -45,14 +45,14 @@
 }
 
 select.control {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+  background-image: var(--chevron);
   background-position: right 18px center;
   background-repeat: no-repeat;
   background-size: 20px;
 }
 
 .control option {
-  background: #0c1640;
+  background: var(--option);
 }
 
 .error {
@@ -66,7 +66,7 @@ select.control {
   padding: 20px 24px;
   border: 1.5px solid var(--danger);
   border-radius: 30px;
-  background: rgb(6 14 44 / 0.42);
+  background: var(--field);
 }
 
 .note {

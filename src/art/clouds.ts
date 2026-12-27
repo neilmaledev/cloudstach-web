@@ -210,7 +210,12 @@ export const clouds = {
     },
   },
   contact: {
+    // The homepage's sunrise clouds. The contact pictures are drawn for a night sky.
     light: {
+      wide: { image: homeHeroLightWide, box: [-720, -74, 1440, 616] },
+      tall: { image: homeHeroLightTall, box: [-195, 108.5, 390, 346] },
+    },
+    dark: {
       wide: { image: contactLightWide, box: [-720, -74, 1440, 551] },
       tall: { image: contactLightTall, box: [-195, 108.5, 390, 434] },
     },
