@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <SkySection hour="blue" next="night" clouds="contact" className={styles.contact}>
+    <SkySection hour="dawn" next="late" clouds="contact" className={styles.contact}>
       <GlassMark scene="contact" />
       <div className={styles.intro}>
         <h1>Contact us</h1>
