@@ -92,14 +92,13 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 0;
+    margin-top: calc(64px + var(--size) / 8);
     padding-right: calc(var(--size) / 8);
   }
 
+  /* Every row moves up to overlap the one above. The margin on .chain makes up for the first. */
+  .link,
   .link:nth-child(even) {
-    margin-top: 0;
-  }
-
-  .link:nth-child(n + 4) {
     margin-top: calc(var(--size) / -8);
   }
 }
@@ -136,7 +135,7 @@
   }
 
   .link,
-  .link:nth-child(n + 4) {
+  .link:nth-child(even) {
     margin: 0 0 -34px;
   }
 
