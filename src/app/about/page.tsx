@@ -27,7 +27,7 @@ const values = [
   },
   {
     term: "Own the outcome",
-    detail: "We run what we build, and we answer for it when it fails.",
+    detail: "We answer for the quality of what we build, whether we run it or hand it over to you.",
   },
   { term: "Think long term", detail: "We make choices we can support for years." },
 ];
