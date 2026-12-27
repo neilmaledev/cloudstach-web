@@ -71,18 +71,22 @@ test("the header turns light over the dark end of the homepage", async ({ page }
   await expect(logo).toHaveCSS("color", "rgb(244, 247, 255)");
 });
 
-test("the theme button changes the contact page", async ({ page }) => {
-  await page.goto("/contact");
-  const heading = page.getByRole("heading", { level: 1 });
-  const field = page.getByLabel("Name");
-  await expect(heading).toHaveCSS("color", "rgb(11, 16, 32)");
-  await expect(field).toHaveCSS("color", "rgb(11, 16, 32)");
-  await page.getByRole("button", { name: "Switch to dark mode" }).click();
-  await expect(heading).toHaveCSS("color", "rgb(244, 247, 255)");
-  await expect(field).toHaveCSS("color", "rgb(244, 247, 255)");
-  await page.getByRole("button", { name: "Switch to light mode" }).click();
-  await expect(heading).toHaveCSS("color", "rgb(11, 16, 32)");
-});
+for (const [path, name] of [
+  ["/contact", "contact"],
+  ["/missing", "not found"],
+]) {
+  test(`the theme button changes the ${name} page`, async ({ page }) => {
+    await page.goto(path);
+    const heading = page.getByRole("heading", { level: 1 });
+    const parts = [heading, page.getByRole("contentinfo")];
+    if (path === "/contact") parts.push(page.getByLabel("Name"));
+    for (const part of parts) await expect(part).toHaveCSS("color", "rgb(11, 16, 32)");
+    await page.getByRole("button", { name: "Switch to dark mode" }).click();
+    for (const part of parts) await expect(part).toHaveCSS("color", "rgb(244, 247, 255)");
+    await page.getByRole("button", { name: "Switch to light mode" }).click();
+    for (const part of parts) await expect(part).toHaveCSS("color", "rgb(11, 16, 32)");
+  });
+}
 
 test.describe("on a device that prefers dark", () => {
   test.use({ colorScheme: "dark" });
