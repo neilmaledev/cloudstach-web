@@ -7,6 +7,7 @@ const pages = [
   ["/products", "Products we build, own and operate."],
   ["/contact", "Contact us"],
   ["/privacy", "Privacy Policy"],
+  ["/privacy/facebook-app", "Facebook App Privacy Policy"],
   ["/terms", "Terms of Use"],
 ] as const;
 

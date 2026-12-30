@@ -7,6 +7,7 @@ const pages: Record<string, { last: Hour; footer: Hour }> = {
   "/products": { last: "afternoon", footer: "late" },
   "/contact": { last: "dawn", footer: "late" },
   "/privacy": { last: "haze", footer: "haze" },
+  "/privacy/facebook-app": { last: "haze", footer: "haze" },
   "/terms": { last: "haze", footer: "haze" },
 };
 
